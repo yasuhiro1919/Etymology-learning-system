@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>語源で覚える英単語 — 科学的学習システム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DESIGN SYSTEM
+   ============================================================ */
+:root {
+  --ink:         #1c1917;
+  --ink-2:       #44403c;
+  --ink-3:       #78716c;
+  --paper:       #faf7f2;
+  --paper-2:     #f0ebe2;
+  --paper-3:     #e7dfd4;
+  --gold-light:  #d4a843;
+  --indigo:      #312e81;
+  --indigo-mid:  #4338ca;
+  --indigo-soft: #e0e7ff;
+  --teal:        #0f766e;
+  --teal-soft:   #ccfbf1;
+  --rose:        #be123c;
+  --rose-soft:   #ffe4e6;
+  --amber:       #b45309;
+  --amber-soft:  #fef3c7;
+  --correct:     #15803d;
+  --wrong:       #dc2626;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: 18px;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.site-header {
+  background: var(--indigo);
+  color: white;
+  padding: 48px 40px 36px;
+  position: relative; overflow: hidden;
+}
+.site-header::before {
+  content:''; position:absolute; top:-60px; right:-60px;
+  width:300px; height:300px;
+  background: radial-gradient(circle, rgba(99,102,241,0.4) 0%, transparent 70%);
+}
+.header-inner { max-width: 960px; margin: 0 auto; position: relative; }
+.site-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(26px, 5vw, 50px);
+  font-weight: 900; letter-spacing: -0.02em; line-height: 1.1;
+}
+.site-header h1 span { color: var(--gold-light); }
+.site-header p { margin-top: 10px; font-size: 15px; color: rgba(255,255,255,0.7); font-style: italic; }
+.header-badges { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.badge {
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
+  color: white; padding: 4px 14px; border-radius: 100px;
+  font-size: 13px; font-family: 'JetBrains Mono', monospace;
+}
+
+/* ── SCIENCE BAR ── */
+.science-bar { background: var(--indigo-mid); color: white; padding: 12px 40px; font-size: 14px; }
+.science-bar-inner { max-width: 960px; margin: 0 auto; display: flex; gap: 28px; flex-wrap: wrap; align-items: center; }
+.science-item { display: flex; align-items: center; gap: 7px; }
+
+/* ── NAV ── */
+.nav-wrap {
+  background: var(--paper-2);
+  border-bottom: 2px solid var(--paper-3);
+  position: sticky; top: 0; z-index: 100;
+}
+.nav-inner { max-width: 960px; margin: 0 auto; display: flex; overflow-x: auto; }
+.nav-tab {
+  padding: 14px 22px;
+  font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700;
+  color: var(--ink-3); cursor: pointer; border: none; background: none;
+  border-bottom: 3px solid transparent; white-space: nowrap; transition: all 0.2s;
+}
+.nav-tab:hover { color: var(--indigo-mid); }
+.nav-tab.active { color: var(--indigo-mid); border-bottom-color: var(--indigo-mid); }
+
+/* ── LAYOUT ── */
+.main { max-width: 960px; margin: 0 auto; padding: 40px 20px 80px; }
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* ── TYPOGRAPHY ── */
+.section-title {
+  font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700;
+  color: var(--indigo); margin-bottom: 6px;
+}
+.section-sub { font-size: 15px; color: var(--ink-3); margin-bottom: 28px; font-style: italic; }
+.divider { height: 1px; background: var(--paper-3); margin: 36px 0; }
+
+/* ============================================================
+   TAB 0 — MEMORY SCIENCE
+   ============================================================ */
+.memory-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 18px; margin: 22px 0;
+}
+.memory-card {
+  background: white; border: 1px solid var(--paper-3); border-radius: 12px;
+  padding: 22px; border-top: 4px solid var(--indigo-mid);
+}
+.memory-card .icon { font-size: 28px; margin-bottom: 8px; }
+.memory-card h4 { font-family: 'Playfair Display', serif; font-size: 16px; color: var(--indigo); margin-bottom: 6px; }
+.memory-card p  { font-size: 14px; color: var(--ink-2); line-height: 1.6; }
+
+.concept-box {
+  background: var(--indigo-soft); border-left: 5px solid var(--indigo-mid);
+  padding: 18px 22px; border-radius: 0 10px 10px 0; margin: 18px 0;
+}
+.concept-box p { font-size: 15px; color: var(--indigo); line-height: 1.7; }
+
+.word-anatomy { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 18px 0; }
+.anatomy-part { padding: 9px 16px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600; }
+.anatomy-pre  { background: var(--teal-soft); color: var(--teal); }
+.anatomy-root { background: var(--indigo-soft); color: var(--indigo); }
+.anatomy-suf  { background: var(--amber-soft); color: var(--amber); }
+.anatomy-plus { font-size: 18px; color: var(--ink-3); }
+.anatomy-arrow{ font-size: 18px; color: var(--ink-3); padding: 0 8px; }
+.anatomy-result { font-family: 'Playfair Display', serif; font-size: 17px; color: var(--ink); font-weight: 700; }
+
+.roadmap-steps { display: flex; gap: 0; flex-wrap: wrap; margin: 22px 0; }
+.roadmap-step {
+  flex: 1; min-width: 140px;
+  background: white; border: 1px solid var(--paper-3); padding: 18px;
+  position: relative;
+}
+.roadmap-step:not(:last-child)::after {
+  content:'→'; position:absolute; right:-14px; top:50%; transform:translateY(-50%);
+  font-size:20px; color:var(--indigo-mid); z-index:1;
+}
+.roadmap-step .step-num { font-family:'Playfair Display',serif; font-size:32px; font-weight:900; color:var(--indigo-soft); line-height:1; }
+.roadmap-step h4 { font-size:14px; font-weight:700; color:var(--indigo); margin:5px 0 3px; }
+.roadmap-step p  { font-size:12px; color:var(--ink-3); }
+.roadmap-step .count {
+  display:inline-block; margin-top:8px;
+  background:var(--indigo-mid); color:white;
+  font-size:11px; padding:2px 9px; border-radius:100px;
+  font-family:'JetBrains Mono',monospace;
+}
+
+/* ============================================================
+   TAB 1 — ROOTS GRID
+   ============================================================ */
+.filter-row { display: flex; gap: 9px; flex-wrap: wrap; margin-bottom: 22px; align-items: center; }
+.filter-input {
+  flex: 1; min-width: 180px; padding: 9px 15px;
+  border: 2px solid var(--paper-3); border-radius: 8px;
+  font-family: 'Crimson Pro', serif; font-size: 16px;
+  background: white; color: var(--ink); outline: none;
+  transition: border-color 0.2s;
+}
+.filter-input:focus { border-color: var(--indigo-mid); }
+.cat-btn {
+  padding: 7px 14px; border: 2px solid var(--paper-3); border-radius: 8px;
+  font-size: 13px; background: white; color: var(--ink-2);
+  cursor: pointer; transition: all 0.18s; font-family: 'Crimson Pro', serif;
+}
+.cat-btn.active, .cat-btn:hover { background: var(--indigo-mid); color: white; border-color: var(--indigo-mid); }
+
+.roots-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+
+.root-card { background: white; border: 1px solid var(--paper-3); border-radius: 12px; overflow: hidden; transition: box-shadow 0.2s, transform 0.2s; }
+.root-card:hover { box-shadow: 0 8px 24px rgba(49,46,129,0.1); transform: translateY(-2px); }
+
+.root-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 15px 18px; cursor: pointer;
+  border-left: 5px solid var(--indigo-mid); background: white; transition: background 0.15s;
+}
+.root-header:hover { background: var(--paper); }
+.root-label { display: flex; flex-direction: column; gap: 2px; }
+.root-name { font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; color: var(--indigo); }
+.root-meaning { font-size: 12px; color: var(--ink-3); font-style: italic; }
+.root-count { font-size: 11px; background: var(--indigo-soft); color: var(--indigo-mid); padding: 3px 9px; border-radius: 100px; font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+.toggle-icon { font-size: 16px; color: var(--ink-3); margin-left: 8px; transition: transform 0.25s; }
+.root-card.open .toggle-icon { transform: rotate(180deg); }
+
+.root-body { display: none; padding: 0 18px 14px; border-top: 1px solid var(--paper-3); }
+.root-card.open .root-body { display: block; }
+
+.word-list { list-style: none; margin-top: 10px; }
+.word-item {
+  padding: 9px 0; border-bottom: 1px dotted var(--paper-3);
+  display: flex; justify-content: space-between; gap: 8px; align-items: flex-start;
+}
+.word-item:last-child { border-bottom: none; }
+.word-en { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700; color: var(--indigo); }
+.word-pos { font-size: 10px; background: var(--teal-soft); color: var(--teal); padding: 1px 6px; border-radius: 100px; font-weight: 700; }
+.word-jp { font-size: 13px; color: var(--ink-2); margin-top: 1px; }
+.word-analysis { font-size: 11px; color: var(--ink-3); font-family: 'JetBrains Mono', monospace; margin-top: 2px; }
+.word-example { font-size: 13px; color: var(--ink-2); font-style: italic; margin-top: 4px; line-height: 1.5; }
+.ex-highlight { color: var(--indigo-mid); font-style: normal; font-weight: 700; }
+
+.know-btn {
+  flex-shrink: 0;
+  border: 1px solid var(--paper-3); background: white; color: var(--ink-3);
+  padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 12px;
+  transition: all 0.2s; white-space: nowrap;
+}
+.know-btn.known { background: var(--teal); color: white; border-color: var(--teal); }
+
+/* ============================================================
+   TAB 2 — AFFIXES
+   ============================================================ */
+.affix-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-top: 14px; }
+.affix-card { background: white; border: 1px solid var(--paper-3); border-radius: 10px; padding: 15px 17px; border-left: 4px solid var(--teal); }
+.affix-card.suffix { border-left-color: var(--amber); }
+.affix-key { font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 700; color: var(--teal); }
+.affix-card.suffix .affix-key { color: var(--amber); }
+.affix-meaning { font-size: 13px; color: var(--ink-3); margin: 2px 0 7px; font-style: italic; }
+.affix-examples { display: flex; flex-wrap: wrap; gap: 5px; }
+.affix-example { background: var(--paper-2); border-radius: 5px; padding: 2px 8px; font-size: 12px; color: var(--ink-2); font-family: 'JetBrains Mono', monospace; }
+
+.pos-root { padding: 11px 16px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--indigo); }
+
+/* ============================================================
+   TAB 3 — FLASHCARD
+   ============================================================ */
+.fc-controls { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; align-items: center; }
+.fc-controls label { font-size: 14px; color: var(--ink-2); }
+.fc-controls select {
+  padding: 8px 13px; border: 2px solid var(--paper-3); border-radius: 8px;
+  font-size: 15px; background: white; color: var(--ink); font-family: 'Crimson Pro', serif;
+}
+.fc-progress-row { display: flex; gap: 14px; align-items: center; margin-bottom: 18px; max-width: 520px; margin-left: auto; margin-right: auto; }
+.fc-progress-bar { flex: 1; height: 7px; background: var(--paper-3); border-radius: 100px; overflow: hidden; }
+.fc-progress-fill { height: 100%; background: var(--teal); border-radius: 100px; transition: width 0.4s; }
+.fc-counter { font-size: 13px; color: var(--ink-3); white-space: nowrap; font-family: 'JetBrains Mono', monospace; }
+.fc-score   { font-size: 13px; color: var(--teal); font-weight: 700; }
+
+.flashcard-wrap { perspective: 1200px; height: 300px; margin: 0 auto 28px; max-width: 520px; cursor: pointer; }
+.flashcard { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(.25,.8,.25,1); }
+.flashcard.flipped { transform: rotateY(180deg); }
+.card-face {
+  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border-radius: 18px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; padding: 28px; text-align: center;
+  box-shadow: 0 16px 50px rgba(49,46,129,0.14);
+}
+.card-front { background: linear-gradient(135deg, var(--indigo) 0%, #4338ca 100%); color: white; }
+.card-back  { background: linear-gradient(135deg, #f8f4ef 0%, #ede8e0 100%); color: var(--ink); transform: rotateY(180deg); border: 2px solid var(--paper-3); }
+.card-hint  { font-size: 11px; opacity: 0.6; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
+.card-main  { font-family: 'Playfair Display', serif; font-size: clamp(24px, 5vw, 40px); font-weight: 900; line-height: 1.1; }
+.card-front .card-main { color: white; }
+.card-back  .card-main { color: var(--indigo); margin-bottom: 6px; }
+.card-sub   { font-family: 'JetBrains Mono', monospace; font-size: 12px; margin-top: 10px; opacity: 0.7; }
+.card-ex    { font-size: 13px; color: var(--ink-2); font-style: italic; margin-top: 10px; line-height: 1.5; max-width: 360px; }
+
+.fc-nav { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.fc-btn {
+  padding: 11px 24px; border: none; border-radius: 10px;
+  font-size: 14px; font-weight: 700; font-family: 'Crimson Pro', serif;
+  cursor: pointer; transition: all 0.18s;
+}
+.fc-btn.know    { background: var(--teal); color: white; }
+.fc-btn.unknown { background: var(--rose-soft); color: var(--rose); border: 2px solid var(--rose); }
+.fc-btn.flip    { background: var(--indigo-mid); color: white; }
+.fc-btn.prev    { background: var(--paper-2); color: var(--ink-2); border: 2px solid var(--paper-3); }
+.fc-btn:hover   { opacity: 0.85; transform: translateY(-1px); }
+
+.fc-tip { margin-top: 22px; padding: 14px 18px; background: var(--amber-soft); border-radius: 10px; font-size: 13px; color: var(--amber); }
+
+/* ============================================================
+   TAB 4 — QUIZ
+   ============================================================ */
+.quiz-setup   { max-width: 460px; }
+.quiz-active  { max-width: 580px; }
+.quiz-setup h3 { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--indigo); margin-bottom: 14px; }
+.quiz-opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 10px 0; }
+.quiz-opt {
+  padding: 11px; border: 2px solid var(--paper-3); border-radius: 10px;
+  text-align: center; cursor: pointer; font-size: 14px; transition: all 0.18s; background: white;
+}
+.quiz-opt.selected { border-color: var(--indigo-mid); background: var(--indigo-soft); color: var(--indigo); font-weight: 700; }
+.start-quiz-btn {
+  margin-top: 18px; padding: 13px 32px;
+  background: var(--indigo-mid); color: white; border: none; border-radius: 10px;
+  font-size: 15px; font-weight: 700; font-family: 'Playfair Display', serif;
+  cursor: pointer; transition: opacity 0.2s;
+}
+.start-quiz-btn:hover { opacity: 0.88; }
+
+.quiz-progress-bar { height: 5px; background: var(--paper-3); border-radius: 100px; overflow: hidden; margin-bottom: 22px; }
+.quiz-progress-fill { height: 100%; background: var(--indigo-mid); border-radius: 100px; transition: width 0.4s; }
+.quiz-q-num      { font-size: 12px; color: var(--ink-3); margin-bottom: 6px; font-family: 'JetBrains Mono', monospace; }
+.quiz-question   { font-family: 'Playfair Display', serif; font-size: 21px; font-weight: 700; color: var(--ink); margin-bottom: 6px; line-height: 1.3; }
+.quiz-sub        { font-size: 14px; color: var(--ink-3); font-style: italic; margin-bottom: 22px; }
+
+.quiz-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.choice-btn {
+  padding: 14px; border: 2px solid var(--paper-3); border-radius: 12px;
+  font-size: 14px; background: white; color: var(--ink); cursor: pointer;
+  text-align: left; transition: all 0.18s; font-family: 'Crimson Pro', serif; line-height: 1.4;
+}
+.choice-btn:hover:not(:disabled) { border-color: var(--indigo-mid); background: var(--indigo-soft); }
+.choice-btn.correct { border-color: var(--correct); background: #dcfce7; color: var(--correct); }
+.choice-btn.wrong   { border-color: var(--wrong);   background: var(--rose-soft); color: var(--wrong); }
+.choice-btn:disabled { cursor: default; }
+
+.quiz-feedback {
+  margin-top: 16px; padding: 13px 17px; border-radius: 10px;
+  display: none; font-size: 14px; line-height: 1.6;
+}
+.quiz-feedback.correct { background: #dcfce7; color: var(--correct); border: 1px solid #86efac; }
+.quiz-feedback.wrong   { background: var(--rose-soft); color: var(--wrong); border: 1px solid #fca5a5; }
+.quiz-next-btn {
+  margin-top: 14px; display: none; padding: 11px 26px;
+  background: var(--indigo-mid); color: white; border: none; border-radius: 10px;
+  font-size: 14px; font-weight: 700; cursor: pointer; font-family: 'Crimson Pro', serif;
+}
+.quiz-next-btn:hover { opacity: 0.88; }
+
+.quiz-result { text-align: center; padding: 40px 20px; }
+.quiz-result .score-big { font-family: 'Playfair Display', serif; font-size: 68px; font-weight: 900; color: var(--indigo); line-height: 1; }
+.quiz-result p  { font-size: 17px; color: var(--ink-2); margin: 10px 0 28px; }
+.retry-btn {
+  padding: 13px 32px; background: var(--indigo-mid); color: white;
+  border: none; border-radius: 10px; font-size: 15px; font-weight: 700;
+  cursor: pointer; font-family: 'Playfair Display', serif;
+}
+
+/* ============================================================
+   TAB 5 — PROGRESS
+   ============================================================ */
+.progress-hero {
+  background: linear-gradient(135deg, var(--indigo) 0%, #4338ca 100%);
+  border-radius: 16px; padding: 30px; color: white; margin-bottom: 28px; position: relative; overflow: hidden;
+}
+.progress-hero::before {
+  content:''; position:absolute; top:-30px; right:-30px; width:200px; height:200px;
+  background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+}
+.progress-hero h3 { font-family: 'Playfair Display', serif; font-size: 19px; margin-bottom: 18px; }
+.prog-stats { display: flex; gap: 28px; flex-wrap: wrap; }
+.prog-stat .num { font-family: 'Playfair Display', serif; font-size: 44px; font-weight: 900; line-height: 1; }
+.prog-stat .lbl { font-size: 12px; opacity: 0.7; margin-top: 2px; }
+.prog-bar-wrap  { margin: 14px 0; }
+.prog-bar-label { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+.prog-bar       { height: 10px; background: rgba(255,255,255,0.2); border-radius: 100px; overflow: hidden; }
+.prog-bar-fill  { height: 100%; background: var(--gold-light); border-radius: 100px; transition: width 0.5s; }
+
+.mastery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin-top: 18px; }
+.mastery-item { background: white; border: 1px solid var(--paper-3); border-radius: 10px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; }
+.mastery-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
+.mastery-dot.known  { background: var(--teal); }
+.mastery-dot.unseen { background: var(--paper-3); }
+.mastery-root  { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: var(--indigo); }
+.mastery-count { font-size: 11px; color: var(--ink-3); margin-top: 1px; }
+
+.reset-btn {
+  margin-top: 22px; padding: 9px 20px;
+  border: 2px solid var(--rose); background: none; color: var(--rose);
+  border-radius: 8px; font-size: 14px; cursor: pointer;
+  font-family: 'Crimson Pro', serif; transition: all 0.2s;
+}
+.reset-btn:hover { background: var(--rose); color: white; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .quiz-choices, .quiz-opt-grid { grid-template-columns: 1fr; }
+  .roadmap-steps { flex-direction: column; }
+  .roadmap-step:not(:last-child)::after { content:'↓'; right:50%; top:auto; bottom:-14px; }
+  .roots-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header class="site-header">
+  <div class="header-inner">
+    <h1>語源で覚える<span>英単語</span></h1>
+    <p>Science-based Etymology Learning System — 記憶科学に基づく最速習得メソッド</p>
+    <div class="header-badges">
+      <span class="badge">24 roots</span>
+      <span class="badge">155+ words</span>
+      <span class="badge">Spaced Repetition</span>
+      <span class="badge">Active Recall</span>
+    </div>
+  </div>
+</header>
+
+<div class="science-bar">
+  <div class="science-bar-inner">
+    <div class="science-item">🧠 連想記憶ネットワーク</div>
+    <div class="science-item">🔁 間隔反復システム</div>
+    <div class="science-item">⚡ 能動的想起トレーニング</div>
+    <div class="science-item">📝 例文・文脈学習</div>
+  </div>
+</div>
+
+<!-- ── NAV ── -->
+<nav class="nav-wrap">
+  <div class="nav-inner">
+    <button class="nav-tab active"  onclick="showTab(0)">🧠 記憶科学</button>
+    <button class="nav-tab"         onclick="showTab(1)">📖 語根辞典</button>
+    <button class="nav-tab"         onclick="showTab(2)">🔧 接頭・接尾語</button>
+    <button class="nav-tab"         onclick="showTab(3)">🃏 フラッシュカード</button>
+    <button class="nav-tab"         onclick="showTab(4)">✏️ クイズ</button>
+    <button class="nav-tab"         onclick="showTab(5)">📊 学習記録</button>
+  </div>
+</nav>
+
+<main class="main">
+
+<!-- ════════════════════════════════ TAB 0 ════════════════════ -->
+<div class="panel active" id="tab-0">
+  <div class="section-title">なぜ語源学習は最速か</div>
+  <div class="section-sub">人間の記憶プロセスに即した学習設計の根拠</div>
+
+  <div class="concept-box">
+    <p><strong>核心原則：</strong>人間の脳は「孤立した情報」より「ネットワーク化された情報」を圧倒的に記憶しやすい。語根1つを覚えることで、派生語5〜15語が意味から推測可能になる。</p>
+  </div>
+
+  <div class="memory-grid">
+    <div class="memory-card"><div class="icon">🕸️</div><h4>連想記憶ネットワーク</h4><p>1語根→10〜15語を連鎖的に理解。記憶の定着率が単語帳の3〜5倍になる。</p></div>
+    <div class="memory-card"><div class="icon">⏰</div><h4>間隔反復（Spaced Repetition）</h4><p>忘却曲線に合わせて復習タイミングを制御。1日後・3日後・7日後に復習すると長期記憶に定着。</p></div>
+    <div class="memory-card"><div class="icon">🎯</div><h4>能動的想起（Active Recall）</h4><p>「見て覚える」より「思い出す」練習が記憶を強化する。フラッシュカードのクイズがこれに相当。</p></div>
+    <div class="memory-card"><div class="icon">📖</div><h4>文脈学習（Contextual Learning）</h4><p>例文の中で覚えると、意味・用法・ニュアンスが同時に記憶される。</p></div>
+    <div class="memory-card"><div class="icon">🔍</div><h4>分析的理解（Structural Analysis）</h4><p>「接頭語＋語根＋接尾語」に分解する習慣が未知語の推測能力を育てる。</p></div>
+    <div class="memory-card"><div class="icon">🔄</div><h4>転移学習（Transfer Learning）</h4><p><code>spect</code>（見る）を知れば <em>introspect</em> も初見で推測できる。</p></div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="section-title" style="font-size:21px;">英単語の構造を理解する</div>
+  <p style="margin:10px 0 18px;color:var(--ink-2);font-size:15px;">ほとんどの英単語は3つのパーツで構成される。構造を見抜けば未知語も推測できる。</p>
+
+  <div style="background:white;border:1px solid var(--paper-3);border-radius:14px;padding:22px;margin-bottom:14px;">
+    <p style="font-size:13px;color:var(--ink-3);margin-bottom:14px;font-style:italic;">例：transportation（輸送）</p>
+    <div class="word-anatomy">
+      <div class="anatomy-part anatomy-pre">trans-</div><span class="anatomy-plus">+</span>
+      <div class="anatomy-part anatomy-root">port</div><span class="anatomy-plus">+</span>
+      <div class="anatomy-part anatomy-suf">-ation</div>
+      <span class="anatomy-arrow">→</span><span class="anatomy-result">transportation</span>
+    </div>
+    <p style="margin-top:12px;font-size:14px;color:var(--ink-2);">
+      <span style="color:var(--teal);font-weight:700;">trans-</span>（向こうへ）＋
+      <span style="color:var(--indigo);font-weight:700;">port</span>（運ぶ）＋
+      <span style="color:var(--amber);font-weight:700;">-ation</span>（名詞）＝ 向こうへ運ぶこと → <strong>輸送</strong>
+    </p>
+  </div>
+
+  <div style="background:white;border:1px solid var(--paper-3);border-radius:14px;padding:22px;margin-bottom:14px;">
+    <p style="font-size:13px;color:var(--ink-3);margin-bottom:14px;font-style:italic;">例：inspection（検査）</p>
+    <div class="word-anatomy">
+      <div class="anatomy-part anatomy-pre">in-</div><span class="anatomy-plus">+</span>
+      <div class="anatomy-part anatomy-root">spect</div><span class="anatomy-plus">+</span>
+      <div class="anatomy-part anatomy-suf">-ion</div>
+      <span class="anatomy-arrow">→</span><span class="anatomy-result">inspection</span>
+    </div>
+    <p style="margin-top:12px;font-size:14px;color:var(--ink-2);">
+      <span style="color:var(--teal);font-weight:700;">in-</span>（中へ）＋
+      <span style="color:var(--indigo);font-weight:700;">spect</span>（見る）＋
+      <span style="color:var(--amber);font-weight:700;">-ion</span>（名詞）＝ 中を見ること → <strong>検査</strong>
+    </p>
+  </div>
+
+  <div class="divider"></div>
+  <div class="section-title" style="font-size:21px;">2000語 最短習得ロードマップ</div>
+  <div class="roadmap-steps" style="margin-top:20px;">
+    <div class="roadmap-step"><div class="step-num">01</div><h4>基本語800</h4><p>中学レベルの基本単語を確認</p><span class="count">800 words</span></div>
+    <div class="roadmap-step"><div class="step-num">02</div><h4>語根62習得</h4><p>最重要語根を意味とともに記憶</p><span class="count">62 roots</span></div>
+    <div class="roadmap-step"><div class="step-num">03</div><h4>派生語展開</h4><p>各語根から10〜15語を習得</p><span class="count">+820 words</span></div>
+    <div class="roadmap-step"><div class="step-num">04</div><h4>接頭・接尾語</h4><p>接頭語20・接尾語20で語彙爆発</p><span class="count">×3倍速</span></div>
+    <div class="roadmap-step"><div class="step-num">05</div><h4>推測力獲得</h4><p>未知語でも構造から意味を推測</p><span class="count">2000+ words</span></div>
+  </div>
+
+  <div class="concept-box" style="margin-top:28px;">
+    <p><strong>学習スケジュール目安：</strong>1日20分 × 90日。語根を週5個ペースで学習し、フラッシュカードで毎日5〜10分の間隔反復。クイズで週1回の自己テストを行い、長期記憶への定着を確認する。</p>
+  </div>
+</div>
+
+<!-- ════════════════════════════════ TAB 1 ════════════════════ -->
+<div class="panel" id="tab-1">
+  <div class="section-title">語根辞典</div>
+  <div class="section-sub">クリックで展開 — 例文・構造分析付き</div>
+  <div class="filter-row">
+    <input class="filter-input" id="rootSearch" onkeyup="filterRoots()" placeholder="🔍 語根・単語を検索...">
+    <button class="cat-btn active" onclick="filterCat(this,'all')">すべて</button>
+    <button class="cat-btn"       onclick="filterCat(this,'move')">移動・運ぶ</button>
+    <button class="cat-btn"       onclick="filterCat(this,'see')">見る・知覚</button>
+    <button class="cat-btn"       onclick="filterCat(this,'make')">作る・建てる</button>
+    <button class="cat-btn"       onclick="filterCat(this,'say')">言う・書く</button>
+    <button class="cat-btn"       onclick="filterCat(this,'hold')">持つ・保つ</button>
+  </div>
+  <div class="roots-grid" id="rootsGrid"></div>
+</div>
+
+<!-- ════════════════════════════════ TAB 2 ════════════════════ -->
+<div class="panel" id="tab-2">
+  <div class="section-title">接頭語・接尾語マスター</div>
+  <div class="section-sub">これを覚えると語彙推測力が3倍になる</div>
+
+  <div class="section-title" style="font-size:20px;color:var(--teal);margin-bottom:6px;">接頭語 Prefixes</div>
+  <p style="font-size:14px;color:var(--ink-2);margin-bottom:6px;">単語の前につき、方向・否定・程度などのニュアンスを追加する。</p>
+  <div class="affix-grid" id="prefixGrid"></div>
+
+  <div class="divider"></div>
+
+  <div class="section-title" style="font-size:20px;color:var(--amber);margin-bottom:6px;">接尾語 Suffixes</div>
+  <p style="font-size:14px;color:var(--ink-2);margin-bottom:6px;">単語の後につき、品詞（名詞・動詞・形容詞・副詞）を決定する。</p>
+  <div class="affix-grid" id="suffixGrid"></div>
+
+  <div class="divider"></div>
+
+  <div class="section-title" style="font-size:20px;margin-bottom:14px;">品詞変化パターン</div>
+  <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.05);">
+      <thead>
+        <tr style="background:var(--indigo);color:white;">
+          <th style="padding:13px 16px;text-align:left;font-family:'Playfair Display',serif;">語根</th>
+          <th style="padding:13px 14px;text-align:left;">動詞（V）</th>
+          <th style="padding:13px 14px;text-align:left;">名詞（N）</th>
+          <th style="padding:13px 14px;text-align:left;">形容詞（Adj）</th>
+          <th style="padding:13px 14px;text-align:left;">副詞（Adv）</th>
+        </tr>
+      </thead>
+      <tbody id="posTable"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════════════════════════════════ TAB 3 ════════════════════ -->
+<div class="panel" id="tab-3">
+  <div class="section-title">フラッシュカード</div>
+  <div class="section-sub">能動的想起 — 思い出す練習が記憶を強化する</div>
+
+  <div class="fc-controls">
+    <label>語根：</label>
+    <select id="fcRootFilter" onchange="initFlashcard()"><option value="all">すべて</option></select>
+    <label style="margin-left:10px;">モード：</label>
+    <select id="fcMode">
+      <option value="en2jp">英語 → 日本語</option>
+      <option value="jp2en">日本語 → 英語</option>
+    </select>
+  </div>
+
+  <div class="fc-progress-row">
+    <div class="fc-progress-bar"><div class="fc-progress-fill" id="fcProgressFill" style="width:0%"></div></div>
+    <span class="fc-counter" id="fcCounter">0 / 0</span>
+    <span class="fc-score"   id="fcScore">✓ 0</span>
+  </div>
+
+  <div class="flashcard-wrap" onclick="flipCard()">
+    <div class="flashcard" id="flashcard">
+      <div class="card-face card-front">
+        <div class="card-hint">クリックして確認</div>
+        <div class="card-main" id="cardFrontMain">transport</div>
+        <div class="card-sub"  id="cardFrontSub">trans + port</div>
+      </div>
+      <div class="card-face card-back">
+        <div class="card-hint">意味</div>
+        <div class="card-main" id="cardBackMain">輸送する</div>
+        <div class="card-sub"  id="cardBackSub">[v/n] trans(向こうへ)+port</div>
+        <div class="card-ex"   id="cardEx"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fc-nav">
+    <button class="fc-btn prev"    onclick="prevCard()">← 戻る</button>
+    <button class="fc-btn flip"    onclick="flipCard()">🔄 裏返す</button>
+    <button class="fc-btn unknown" onclick="markCard(false)">✗ まだ</button>
+    <button class="fc-btn know"    onclick="markCard(true)">✓ 覚えた</button>
+  </div>
+
+  <div class="fc-tip">💡 <strong>使い方：</strong>カードを見て意味を思い出してから裏返す。「覚えた」を押したカードは自動的に除外され、苦手語だけを集中的に復習できる。</div>
+</div>
+
+<!-- ════════════════════════════════ TAB 4 ════════════════════ -->
+<div class="panel" id="tab-4">
+  <div class="section-title">クイズ</div>
+  <div class="section-sub">週1回のテストで長期記憶への定着を確認</div>
+
+  <div id="quizSetup" class="quiz-setup">
+    <h3>クイズの設定</h3>
+    <p style="font-size:14px;color:var(--ink-2);margin-bottom:14px;">出題形式を選んでスタート</p>
+    <label style="font-size:13px;color:var(--ink-3);">出題タイプ</label>
+    <div class="quiz-opt-grid">
+      <div class="quiz-opt selected" onclick="selectOpt(this,'type','en2jp')">英語 → 日本語</div>
+      <div class="quiz-opt"          onclick="selectOpt(this,'type','root')">語根の意味</div>
+      <div class="quiz-opt"          onclick="selectOpt(this,'type','analysis')">単語分析</div>
+      <div class="quiz-opt"          onclick="selectOpt(this,'type','fill')">語根識別</div>
+    </div>
+    <label style="font-size:13px;color:var(--ink-3);margin-top:8px;display:block;">問題数</label>
+    <div class="quiz-opt-grid">
+      <div class="quiz-opt selected" onclick="selectOpt(this,'count','10')">10問</div>
+      <div class="quiz-opt"          onclick="selectOpt(this,'count','20')">20問</div>
+    </div>
+    <button class="start-quiz-btn" onclick="startQuiz()">クイズ開始 →</button>
+  </div>
+
+  <div id="quizActive" class="quiz-active" style="display:none;">
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="qProgressFill"></div></div>
+    <div class="quiz-q-num"   id="qNum"></div>
+    <div class="quiz-question" id="qQuestion"></div>
+    <div class="quiz-sub"     id="qSub"></div>
+    <div class="quiz-choices" id="qChoices"></div>
+    <div class="quiz-feedback" id="qFeedback"></div>
+    <button class="quiz-next-btn" id="qNextBtn" onclick="nextQuestion()">次の問題 →</button>
+  </div>
+
+  <div id="quizResult" class="quiz-result" style="display:none;">
+    <div class="score-big" id="resultScore"></div>
+    <p id="resultMsg"></p>
+    <button class="retry-btn" onclick="resetQuiz()">もう一度挑戦する</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════ TAB 5 ════════════════════ -->
+<div class="panel" id="tab-5">
+  <div class="section-title">学習記録</div>
+  <div class="section-sub">あなたの習得状況をトラッキング</div>
+
+  <div class="progress-hero">
+    <h3>📊 習得サマリー</h3>
+    <div class="prog-stats">
+      <div class="prog-stat"><div class="num" id="statKnown">0</div><div class="lbl">覚えた単語</div></div>
+      <div class="prog-stat"><div class="num" id="statTotal">0</div><div class="lbl">総単語数</div></div>
+      <div class="prog-stat"><div class="num" id="statRoots">0</div><div class="lbl">習得語根</div></div>
+    </div>
+    <div class="prog-bar-wrap" style="margin-top:14px;">
+      <div class="prog-bar-label"><span>習得進捗</span><span id="progPct">0%</span></div>
+      <div class="prog-bar"><div class="prog-bar-fill" id="progFill" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <div class="section-title" style="font-size:20px;">語根別マスタリー</div>
+  <div class="mastery-grid" id="masteryGrid"></div>
+  <button class="reset-btn" onclick="resetProgress()">🗑️ 学習記録をリセット</button>
+</div>
+
+</main>
+
+<!-- ── SCRIPTS: data first, then app ── -->
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
